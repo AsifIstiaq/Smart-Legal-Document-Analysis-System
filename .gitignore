@@ -1,0 +1,17 @@
+# secrets / local config
+backend/.env
+frontend/.env
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/
+# runtime data (private documents!)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/tests/_uploads/
+backend/scripts/_verify_state.json

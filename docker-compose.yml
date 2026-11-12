@@ -1,0 +1,20 @@
+# Optional: run ONLY PostgreSQL in Docker (instead of installing it on Windows).
+#   docker compose up -d db
+# Then set in backend/.env:  DB_HOST=localhost  DB_PORT=5432  DB_USER=postgres  DB_PASSWORD=postgres  DB_NAME=legal_analysis_db
+# The Flask backend and React frontend are run locally as described in README.md.
+# (NOTE: this compose file was not executed in the build sandbox - see docs/testing-report.md.)
+services:
+  db:
+    image: postgres:16
+    container_name: legal_analysis_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: legal_analysis_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

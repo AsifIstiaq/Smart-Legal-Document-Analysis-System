@@ -1,0 +1,55 @@
+import { useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { DocsAPI, errMsg } from '../services/api'
+import { useToast } from '../context/ToastContext'
+import { PageHeader } from '../components/ui'
+import { fmtSize } from '../utils/format'
+
+const MAX_MB = 10
+export default function UploadDocument() {
+  const nav = useNavigate(), toast = useToast(), inp = useRef()
+  const [file, setFile] = useState(null), [title, setTitle] = useState(''), [analyze, setAnalyze] = useState(true)
+  const [prog, setProg] = useState(0), [phase, setPhase] = useState('idle'), [err, setErr] = useState(''), [drag, setDrag] = useState(false)
+
+  const pick = (f) => {
+    setErr('')
+    if (!f) return
+    const ext = f.name.split('.').pop().toLowerCase()
+    if (!['pdf', 'docx'].includes(ext)) return setErr('Only PDF and DOCX files are supported.')
+    if (f.size > MAX_MB * 1024 * 1024) return setErr(`File is larger than ${MAX_MB} MB.`)
+    if (f.size === 0) return setErr('That file is empty.')
+    setFile(f)
+  }
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!file) return setErr('Choose a PDF or DOCX file first.')
+    setErr(''); setPhase('uploading'); setProg(0)
+    try {
+      const r = await DocsAPI.upload(file, title.trim(), analyze, (p) => { setProg(p); if (p === 100) setPhase(analyze ? 'processing' : 'extracting') })
+      const d = r.document
+      if (d.processing_status === 'failed') { toast.error(`Uploaded, but processing failed: ${d.error_message}`); nav('/documents') }
+      else if (r.analysis_error) { toast.error(`Text extracted, but analysis failed: ${r.analysis_error}`); nav(`/documents/${d.document_id}`) }
+      else { toast.success(analyze ? 'Uploaded and analysed' : 'Uploaded; text extracted'); nav(`/documents/${d.document_id}${analyze ? '/analysis' : ''}`) }
+    } catch (x) { setErr(errMsg(x)); setPhase('idle') }
+  }
+  const busy = phase !== 'idle'
+  const msg = { uploading: `Uploading… ${prog}%`, extracting: 'Extracting and cleaning text…', processing: 'Extracting text, classifying clauses and summarising (offline)…' }[phase]
+  return (
+    <>
+      <PageHeader title="Upload Document" subtitle="PDF or DOCX, up to 10 MB. The file is stored on this machine only." />
+      <form className="card narrow" onSubmit={submit}>
+        {err && <div className="alert alert-error" role="alert">{err}</div>}
+        <div className={`dropzone ${drag ? 'drag' : ''}`} onClick={() => !busy && inp.current.click()} onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
+          onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); !busy && pick(e.dataTransfer.files[0]) }} role="button" tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && inp.current.click()}>
+          <input ref={inp} type="file" hidden accept=".pdf,.docx" onChange={(e) => pick(e.target.files[0])} />
+          {file ? <><div className="big">📄</div><strong>{file.name}</strong><div className="muted">{fmtSize(file.size)}</div></> : <><div className="big">⬆️</div><strong>Drop a file here or click to browse</strong><div className="muted">PDF or DOCX</div></>}
+        </div>
+        <label>Title (optional)<input value={title} maxLength={255} onChange={(e) => setTitle(e.target.value)} placeholder="Defaults to the file name" disabled={busy} /></label>
+        <label className="check"><input type="checkbox" checked={analyze} onChange={(e) => setAnalyze(e.target.checked)} disabled={busy} /> Analyse immediately (clauses, summary, parties)</label>
+        {busy && <div className="progress-box"><div className="progress"><div className="progress-bar" style={{ width: `${phase === 'uploading' ? prog : 100}%` }} /></div><div className="spinner-wrap"><span className="spinner" /> {msg}</div></div>}
+        <div className="row gap"><button className="btn btn-primary" disabled={busy || !file}>{busy ? 'Working…' : 'Upload'}</button><Link to="/documents" className="btn">Cancel</Link></div>
+      </form>
+    </>
+  )
+}
