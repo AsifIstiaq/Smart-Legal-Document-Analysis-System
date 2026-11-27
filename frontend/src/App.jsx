@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from './layouts/AppLayout'
+import DocumentWorkspace from './layouts/DocumentWorkspace'
 import ProtectedRoute from './routes/ProtectedRoute'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -25,10 +26,12 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="documents" element={<MyDocuments />} />
           <Route path="documents/upload" element={<UploadDocument />} />
-          <Route path="documents/:id" element={<DocumentDetails />} />
-          <Route path="documents/:id/analysis" element={<DocumentAnalysis />} />
-          <Route path="documents/:id/clauses" element={<ExtractedClauses />} />
-          <Route path="documents/:id/summary" element={<DocumentSummary />} />
+          <Route path="documents/:id" element={<DocumentWorkspace />}>
+            <Route index element={<DocumentDetails />} />
+            <Route path="analysis" element={<DocumentAnalysis />} />
+            <Route path="clauses" element={<ExtractedClauses />} />
+            <Route path="summary" element={<DocumentSummary />} />
+          </Route>
           <Route path="compare" element={<CompareDocuments />} />
           <Route path="compare/:cid" element={<CompareDocuments />} />
           <Route path="search" element={<IntelligentSearch />} />

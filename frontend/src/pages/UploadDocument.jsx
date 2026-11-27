@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FileText, Lock, UploadCloud, X } from 'lucide-react'
 import { DocsAPI, errMsg } from '../services/api'
 import { useToast } from '../context/ToastContext'
-import { PageHeader } from '../components/ui'
+import { Alert, PageHeader } from '../components/ui'
 import { fmtSize } from '../utils/format'
 
 const MAX_MB = 10
@@ -36,19 +37,28 @@ export default function UploadDocument() {
   const msg = { uploading: `Uploading… ${prog}%`, extracting: 'Extracting and cleaning text…', processing: 'Extracting text, classifying clauses and summarising (offline)…' }[phase]
   return (
     <>
-      <PageHeader title="Upload Document" subtitle="PDF or DOCX, up to 10 MB. The file is stored on this machine only." />
+      <PageHeader title="Upload Document" subtitle="Add your legal documents to your private analysis workspace." />
       <form className="card narrow" onSubmit={submit}>
-        {err && <div className="alert alert-error" role="alert">{err}</div>}
-        <div className={`dropzone ${drag ? 'drag' : ''}`} onClick={() => !busy && inp.current.click()} onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
+        {err && <Alert kind="error" role="alert">{err}</Alert>}
+        <div className={`dropzone ${drag ? 'drag' : ''} ${busy ? 'busy' : ''}`} onClick={() => !busy && inp.current.click()} onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
           onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); !busy && pick(e.dataTransfer.files[0]) }} role="button" tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && inp.current.click()}>
           <input ref={inp} type="file" hidden accept=".pdf,.docx" onChange={(e) => pick(e.target.files[0])} />
-          {file ? <><div className="big">📄</div><strong>{file.name}</strong><div className="muted">{fmtSize(file.size)}</div></> : <><div className="big">⬆️</div><strong>Drop a file here or click to browse</strong><div className="muted">PDF or DOCX</div></>}
+          <span className="dz-ico"><UploadCloud size={24} aria-hidden /></span>
+          <strong>Drag and drop a file here</strong>
+          <div className="muted">Supported formats: PDF and DOCX, up to {MAX_MB} MB.</div>
+          <span className="btn">Browse files</span>
         </div>
+        {file && (
+          <ul className="file-list" aria-label="Selected file">
+            <li><span className="doc-ico"><FileText size={16} aria-hidden /></span><span className="fname">{file.name}</span><span className="fsize">{fmtSize(file.size)}</span>
+              <button type="button" className="icon-btn" disabled={busy} onClick={() => { setFile(null); if (inp.current) inp.current.value = '' }} aria-label="Remove selected file" title="Remove"><X size={16} /></button></li>
+          </ul>)}
         <label>Title (optional)<input value={title} maxLength={255} onChange={(e) => setTitle(e.target.value)} placeholder="Defaults to the file name" disabled={busy} /></label>
         <label className="check"><input type="checkbox" checked={analyze} onChange={(e) => setAnalyze(e.target.checked)} disabled={busy} /> Analyse immediately (clauses, summary, parties)</label>
         {busy && <div className="progress-box"><div className="progress"><div className="progress-bar" style={{ width: `${phase === 'uploading' ? prog : 100}%` }} /></div><div className="spinner-wrap"><span className="spinner" /> {msg}</div></div>}
-        <div className="row gap"><button className="btn btn-primary" disabled={busy || !file}>{busy ? 'Working…' : 'Upload'}</button><Link to="/documents" className="btn">Cancel</Link></div>
+        <div className="form-actions"><button className="btn btn-primary" disabled={busy || !file}>{busy ? 'Working…' : 'Upload'}</button><Link to="/documents" className="btn">Cancel</Link></div>
+        <div className="upload-notes"><Lock size={14} aria-hidden /><span>The file is stored on this machine only and is processed locally.</span></div>
       </form>
     </>
   )

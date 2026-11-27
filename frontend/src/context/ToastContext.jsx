@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useState } from 'react'
+import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react'
 
 const Ctx = createContext(null)
 export const useToast = () => useContext(Ctx)
+const ICON = { success: CheckCircle2, error: AlertCircle, info: Info }
 
 export function ToastProvider({ children }) {
   const [items, setItems] = useState([])
@@ -15,12 +17,12 @@ export function ToastProvider({ children }) {
     <Ctx.Provider value={api}>
       {children}
       <div className="toasts" role="status" aria-live="polite">
-        {items.map((t) => (
+        {items.map((t) => { const Ico = ICON[t.type] || Info; return (
           <div key={t.id} className={`toast toast-${t.type}`}>
-            {t.message}
-            <button className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Dismiss">×</button>
-          </div>
-        ))}
+            <Ico size={16} aria-hidden />
+            <div className="toast-msg">{t.message}</div>
+            <button className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Dismiss"><X size={14} /></button>
+          </div>) })}
       </div>
     </Ctx.Provider>
   )

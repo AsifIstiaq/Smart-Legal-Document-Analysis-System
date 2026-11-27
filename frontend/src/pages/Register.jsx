@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { errMsg } from '../services/api'
 import { useToast } from '../context/ToastContext'
-import { Disclaimer } from '../components/ui'
+import { Alert, Disclaimer } from '../components/ui'
+import AuthShell from '../components/AuthShell'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -32,16 +33,16 @@ export default function Register() {
       {errs[k] && <span className="field-err">{errs[k]}</span>}</label>
   )
   return (
-    <div className="auth-wrap">
+    <AuthShell>
       <form className="auth-card" onSubmit={submit} noValidate>
-        <div className="auth-logo">⚖️</div><h1>Create your account</h1><p className="muted">Your account is stored in the local PostgreSQL database.</p>
-        {err && <div className="alert alert-error" role="alert">{err}</div>}
+        <h1>Create your account</h1><p className="muted">Your account is stored in the local PostgreSQL database.</p>
+        {err && <Alert kind="error" role="alert">{err}</Alert>}
         {field('name', 'Full name', 'text', 'name')}{field('email', 'Email', 'email', 'email')}
         {field('password', 'Password', 'password', 'new-password')}{field('confirm', 'Confirm password', 'password', 'new-password')}
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creating…' : 'Register'}</button>
-        <p className="center muted">Already registered? <Link to="/login">Sign in</Link></p>
+        <p className="auth-alt">Already registered? <Link to="/login">Sign in</Link></p>
         <Disclaimer />
       </form>
-    </div>
+    </AuthShell>
   )
 }

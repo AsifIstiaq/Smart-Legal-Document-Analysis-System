@@ -186,7 +186,7 @@
       "pred": "Termination"
     }
   ],
-  "training_seconds": 2.5,
+  "training_seconds": 2.8,
   "caveats": [
     "Training data is project-authored and template-expanded (not a public corpus); CV scores are optimistic.",
     "Holdout set is small (75 sentences) and written by the same authors; real-world accuracy on arbitrary contracts will be lower.",

@@ -1,20 +1,42 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
+import { AlertCircle, AlertTriangle, CheckCircle2, FileText, Info, Scale, X } from 'lucide-react'
 import { CLAUSE_COLOR, DISCLAIMER, escapeRegex } from '../utils/format'
 
 export const Spinner = ({ label = 'Loading…' }) => (
   <div className="spinner-wrap"><span className="spinner" aria-hidden /> <span>{label}</span></div>
 )
 
+const ALERT_ICON = { error: AlertCircle, warn: AlertTriangle, info: Info, success: CheckCircle2 }
+
+/** Presentational alert: icon + message (+ optional trailing action). kind: error | warn | info | success */
+export function Alert({ kind = 'info', children, action, role }) {
+  const Ico = ALERT_ICON[kind] || Info
+  return (
+    <div className={`alert alert-${kind}`} role={role || (kind === 'error' ? 'alert' : undefined)}>
+      <Ico size={16} aria-hidden />
+      <div className="alert-body">{children}</div>
+      {action}
+    </div>
+  )
+}
+
 export const ErrorBox = ({ message, onRetry }) => (
-  <div className="alert alert-error" role="alert">{message}{onRetry && <button className="btn btn-sm" onClick={onRetry}>Retry</button>}</div>
+  <Alert kind="error" role="alert" action={onRetry && <button className="btn btn-sm" onClick={onRetry}>Retry</button>}>{message}</Alert>
 )
 
-export const Empty = ({ title, children }) => (
-  <div className="empty"><div className="empty-ico">📄</div><h3>{title}</h3><div className="muted">{children}</div></div>
+export const Empty = ({ title, children, action, icon: Ico = FileText, flat }) => (
+  <div className={`empty ${flat ? 'flat' : ''}`}>
+    <div className="empty-ico"><Ico size={20} aria-hidden /></div>
+    <h3>{title}</h3>
+    {children && <div className="muted">{children}</div>}
+    {action}
+  </div>
 )
 
-export const Disclaimer = () => <div className="disclaimer" role="note"><strong>⚖️ Disclaimer.</strong> {DISCLAIMER}</div>
+export const Disclaimer = () => (
+  <div className="disclaimer" role="note"><Scale size={14} aria-hidden /><div><strong>Disclaimer.</strong> {DISCLAIMER}</div></div>
+)
 
 const STATUS = {
   uploaded: ['Uploaded', 'b-gray'], processing: ['Extracting text…', 'b-blue'], processed: ['Text extracted', 'b-blue'],
@@ -34,21 +56,38 @@ export function Modal({ title, children, onClose, actions }) {
   return (
     <div className="modal-back" onMouseDown={onClose}>
       <div className="modal" role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}>
-        <h3>{title}</h3><div>{children}</div><div className="modal-actions">{actions}</div>
+        <div className="modal-head"><h3>{title}</h3><button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={16} /></button></div>
+        <div className="modal-body">{children}</div>
+        <div className="modal-actions">{actions}</div>
       </div>
     </div>
   )
 }
 
 export function PageHeader({ title, subtitle, actions }) {
-  return <div className="page-head"><div><h1>{title}</h1>{subtitle && <p className="muted">{subtitle}</p>}</div><div className="row gap">{actions}</div></div>
+  return (
+    <div className="page-head">
+      <div><h1>{title}</h1>{subtitle && <p className="page-sub">{subtitle}</p>}</div>
+      {actions && <div className="page-actions">{actions}</div>}
+    </div>
+  )
 }
 
-export function DocTabs({ id, active }) {
-  const tabs = [['', 'Details & Text'], ['analysis', 'Analysis'], ['clauses', 'Clauses'], ['summary', 'Summary']]
+/** Heading + optional actions at the top of a workspace panel (presentation only). */
+export function PanelHead({ title, description, actions }) {
+  return (
+    <div className="panel-head">
+      <div><h2>{title}</h2>{description && <p>{description}</p>}</div>
+      {actions && <div className="page-actions">{actions}</div>}
+    </div>
+  )
+}
+
+export function DocTabs({ id }) {
+  const tabs = [['', 'Overview'], ['clauses', 'Clauses'], ['summary', 'Summary'], ['analysis', 'Analysis details']]
   return (
     <nav className="tabs" aria-label="Document sections">
-      {tabs.map(([p, l]) => <Link key={p} to={`/documents/${id}${p ? '/' + p : ''}`} className={`tab ${active === p ? 'active' : ''}`}>{l}</Link>)}
+      {tabs.map(([p, l]) => <NavLink key={p} end to={`/documents/${id}${p ? '/' + p : ''}`} className={({ isActive }) => `tab ${isActive ? 'active' : ''}`}>{l}</NavLink>)}
     </nav>
   )
 }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AuthAPI, errMsg } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
-import { PageHeader } from '../components/ui'
+import { Alert, PageHeader } from '../components/ui'
 import { fmtDate } from '../utils/format'
 
 export default function Profile() {
@@ -24,13 +24,13 @@ export default function Profile() {
   }
   return (
     <>
-      <PageHeader title="User Profile" subtitle={`Member since ${fmtDate(user.created_at)}`} />
+      <PageHeader title="Profile" subtitle={`Member since ${fmtDate(user.created_at)}`} />
       <div className="grid-2">
-        <form className="card" onSubmit={saveProfile}><h2>Profile details</h2>{e1 && <div className="alert alert-error">{e1}</div>}
+        <form className="card" onSubmit={saveProfile}><h2>Profile details</h2>{e1 && <Alert kind="error">{e1}</Alert>}
           <label>Name<input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></label>
           <label>Email<input type="email" value={p.email} onChange={(e) => setP({ ...p, email: e.target.value })} /></label>
           <button className="btn btn-primary" disabled={busy}>Save changes</button></form>
-        <form className="card" onSubmit={savePw}><h2>Change password</h2>{e2 && <div className="alert alert-error">{e2}</div>}
+        <form className="card" onSubmit={savePw}><h2>Change password</h2>{e2 && <Alert kind="error">{e2}</Alert>}
           <label>Current password<input type="password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} /></label>
           <label>New password<input type="password" autoComplete="new-password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /></label>
           <label>Confirm new password<input type="password" autoComplete="new-password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} /></label>
