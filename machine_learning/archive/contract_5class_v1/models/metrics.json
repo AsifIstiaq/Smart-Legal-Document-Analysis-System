@@ -1,0 +1,195 @@
+{
+  "selected_model": "svm_linear",
+  "labels": [
+    "Confidentiality",
+    "Obligation",
+    "Other",
+    "Payment",
+    "Termination"
+  ],
+  "trained_rows": 932,
+  "holdout_rows": 75,
+  "sklearn_version": "1.8.0",
+  "cv_metrics_train_set": {
+    "naive_bayes": {
+      "accuracy": 0.9742,
+      "precision_macro": 0.9742,
+      "recall_macro": 0.9577,
+      "f1_macro": 0.9647
+    },
+    "svm_linear": {
+      "accuracy": 0.9818,
+      "precision_macro": 0.9744,
+      "recall_macro": 0.9766,
+      "f1_macro": 0.9754
+    },
+    "logistic_regression": {
+      "accuracy": 0.9785,
+      "precision_macro": 0.9731,
+      "recall_macro": 0.9688,
+      "f1_macro": 0.9708
+    }
+  },
+  "holdout_metrics_all_candidates": {
+    "naive_bayes": {
+      "accuracy": 0.76,
+      "precision_macro": 0.7556,
+      "recall_macro": 0.76,
+      "f1_macro": 0.7515
+    },
+    "svm_linear": {
+      "accuracy": 0.8667,
+      "precision_macro": 0.872,
+      "recall_macro": 0.8667,
+      "f1_macro": 0.8648
+    },
+    "logistic_regression": {
+      "accuracy": 0.8667,
+      "precision_macro": 0.8694,
+      "recall_macro": 0.8667,
+      "f1_macro": 0.8654
+    }
+  },
+  "holdout_metrics_selected": {
+    "accuracy": 0.8667,
+    "precision_macro": 0.872,
+    "recall_macro": 0.8667,
+    "f1_macro": 0.8648
+  },
+  "holdout_per_class": {
+    "Payment": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 15.0
+    },
+    "Termination": {
+      "precision": 0.8461538461538461,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.7857142857142857,
+      "support": 15.0
+    },
+    "Confidentiality": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 15.0
+    },
+    "Obligation": {
+      "precision": 0.9166666666666666,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.8148148148148148,
+      "support": 15.0
+    },
+    "Other": {
+      "precision": 0.7222222222222222,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.7878787878787878,
+      "support": 15.0
+    }
+  },
+  "holdout_confusion_matrix": {
+    "labels": [
+      "Payment",
+      "Termination",
+      "Confidentiality",
+      "Obligation",
+      "Other"
+    ],
+    "matrix": [
+      [
+        15,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        15,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        11,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        13
+      ]
+    ]
+  },
+  "holdout_errors": [
+    {
+      "text": "When the engagement is over for any reason, the consultant must hand back all files and equipment.",
+      "true": "Termination",
+      "pred": "Other"
+    },
+    {
+      "text": "Rights and duties that have already arisen are not affected when this contract comes to an end.",
+      "true": "Termination",
+      "pred": "Other"
+    },
+    {
+      "text": "Cancellation of the booking less than 48 hours prior to arrival will not be refunded.",
+      "true": "Termination",
+      "pred": "Obligation"
+    },
+    {
+      "text": "A party wishing to discontinue the relationship must send a notice of termination by registered post.",
+      "true": "Termination",
+      "pred": "Other"
+    },
+    {
+      "text": "The occupant has to keep the apartment clean and tell the owner right away about leaks or other defects.",
+      "true": "Obligation",
+      "pred": "Other"
+    },
+    {
+      "text": "The tenant must not sublease any room or keep pets without the landlord's agreement.",
+      "true": "Obligation",
+      "pred": "Confidentiality"
+    },
+    {
+      "text": "Both sides must follow all laws that apply to their activities under this contract.",
+      "true": "Obligation",
+      "pred": "Other"
+    },
+    {
+      "text": "The architect shall make sure that the designs meet the applicable building code.",
+      "true": "Obligation",
+      "pred": "Payment"
+    },
+    {
+      "text": "Notices should be sent in writing to the address given at the top of this document.",
+      "true": "Other",
+      "pred": "Termination"
+    },
+    {
+      "text": "The agreement was prepared on 5 May 2025 in the city of Khulna.",
+      "true": "Other",
+      "pred": "Termination"
+    }
+  ],
+  "training_seconds": 2.8,
+  "caveats": [
+    "Training data is project-authored and template-expanded (not a public corpus); CV scores are optimistic.",
+    "Holdout set is small (75 sentences) and written by the same authors; real-world accuracy on arbitrary contracts will be lower.",
+    "Classification is sentence/paragraph-level; clause boundaries in PDFs are heuristic."
+  ]
+}

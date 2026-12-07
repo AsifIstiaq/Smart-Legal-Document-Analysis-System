@@ -1,0 +1,70 @@
+{
+  "model_version": "bdemp-tfidf-linsvc-1.0.0",
+  "label_scheme": "bd-employment-9class-v1",
+  "labels": [
+    "Employment Terms",
+    "Salary & Compensation",
+    "Working Hours",
+    "Leave & Holidays",
+    "Probation",
+    "Termination",
+    "Notice Period",
+    "Responsibilities",
+    "Confidentiality"
+  ],
+  "features": "app.nlp.preprocess.ml_features_text (lower-case, money/number placeholders, Bengali digits->ASCII, stop-words minus protected legal words, WordNet lemmas)",
+  "vectorizer": {
+    "type": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "min_df": 1
+  },
+  "classifier": {
+    "type": "LinearSVC",
+    "C": 3.0,
+    "class_weight": "balanced",
+    "max_iter": 10000,
+    "calibration": "CalibratedClassifierCV(method='sigmoid', cv=3 x StratifiedGroupKFold by document/template family)"
+  },
+  "selection": {
+    "hyperparameters": "macro-F1 on validation split",
+    "grid": {
+      "C": [
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "abstention_threshold": "validation objective = 0.5*in-scope accepted&correct + 0.5*out-of-scope abstained",
+    "final_fit": "train + validation"
+  },
+  "random_state": 42,
+  "near_duplicate_threshold_jaccard_3shingle": 0.8,
+  "data_files_sha256": {
+    "template_clauses.csv": "4eec31f21afec8d6d4aec8f44f49b9ebbccfa472799f2ef17f1a2c86ad85470c",
+    "abstention_sentences.csv": "b9d55053eb2af24fbab93d68f36e51ae43ab3f0d27aaf745867d90842b4b4ae4",
+    "supplied/synthetic/clauses.csv": "d195efaf6e03e2a9204a42e33ff9dac002cf73b745bbaaf570b391485e1dadba",
+    "supplied/processed/employment_clauses.csv": "b4d94cbb573fcd640cb3b279f6c1a491072babefa4f50cd1b04847e4213c82bc"
+  },
+  "environment": {
+    "python": "3.13.3",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  }
+}

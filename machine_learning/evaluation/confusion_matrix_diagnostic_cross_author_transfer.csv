@@ -1,0 +1,10 @@
+true\pred,Employment Terms,Salary & Compensation,Working Hours,Leave & Holidays,Probation,Termination,Notice Period,Responsibilities,Confidentiality
+Employment Terms,6,0,0,0,0,0,0,0,0
+Salary & Compensation,0,4,0,2,1,0,0,0,0
+Working Hours,0,0,4,0,0,0,0,0,0
+Leave & Holidays,0,0,0,5,0,0,1,0,0
+Probation,0,0,0,0,4,0,0,0,0
+Termination,1,0,0,0,0,2,0,0,0
+Notice Period,0,0,0,0,0,0,7,0,0
+Responsibilities,0,0,0,0,0,0,1,4,0
+Confidentiality,0,0,0,0,0,0,0,0,4

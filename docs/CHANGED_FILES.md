@@ -1,0 +1,126 @@
+# Files changed in the employment release
+
+Compared with the previous release (the original project ZIP). The `.git` folder is not shipped, because it holds commit author names and e-mail addresses.
+
+## Modified
+- `README.md`
+- `backend/app/__init__.py`
+- `backend/app/config.py`
+- `backend/app/ml/classifier.py`
+- `backend/app/models/__init__.py`
+- `backend/app/models/analysis.py`
+- `backend/app/models/document.py`
+- `backend/app/nlp/comparator.py`
+- `backend/app/nlp/info_extraction.py`
+- `backend/app/nlp/preprocess.py`
+- `backend/app/nlp/search_engine.py`
+- `backend/app/nlp/summarizer.py`
+- `backend/app/routes/documents.py`
+- `backend/app/routes/misc.py`
+- `backend/app/services/analysis_service.py`
+- `backend/app/services/document_service.py`
+- `backend/tests/conftest.py`
+- `backend/tests/test_integration.py`
+- `backend/tests/test_nlp_ml.py`
+- `database/schema.sql`
+- `database/seed.py`
+- `docs/api-documentation.md`
+- `docs/database-design.md`
+- `docs/database-verification-report.md`
+- `docs/requirements-compliance.md`
+- `docs/testing-report.md`
+- `frontend/.env.example`
+- `frontend/src/App.jsx`
+- `frontend/src/components/ui.jsx`
+- `frontend/src/layouts/AppLayout.jsx`
+- `frontend/src/pages/Dashboard.jsx`
+- `frontend/src/pages/DocumentAnalysis.jsx`
+- `frontend/src/pages/DocumentDetails.jsx`
+- `frontend/src/pages/ExtractedClauses.jsx`
+- `frontend/src/pages/IntelligentSearch.jsx`
+- `frontend/src/pages/MyDocuments.jsx`
+- `frontend/src/pages/UploadDocument.jsx`
+- `frontend/src/services/api.js`
+- `frontend/src/styles.css`
+- `frontend/src/utils/format.js`
+- `machine_learning/README.md`
+
+## Moved to the archive (previous 5-class model; kept, not deleted)
+- `machine_learning/datasets/build_dataset.py` → `machine_learning/archive/contract_5class_v1/datasets/build_dataset.py`
+- `machine_learning/datasets/clause_holdout.csv` → `machine_learning/archive/contract_5class_v1/datasets/clause_holdout.csv`
+- `machine_learning/datasets/clause_training.csv` → `machine_learning/archive/contract_5class_v1/datasets/clause_training.csv`
+- `machine_learning/evaluation/evaluation_report.json` → `machine_learning/archive/contract_5class_v1/evaluation/evaluation_report.json`
+- `machine_learning/models/clause_classifier.joblib` → `machine_learning/archive/contract_5class_v1/models/clause_classifier.joblib`
+- `machine_learning/models/metrics.json` → `machine_learning/archive/contract_5class_v1/models/metrics.json`
+- `machine_learning/models/tfidf_vectorizer.joblib` → `machine_learning/archive/contract_5class_v1/models/tfidf_vectorizer.joblib`
+- `machine_learning/training/train.py` → `machine_learning/archive/contract_5class_v1/train_contract_v1.py`
+
+## Added
+- `backend/.env.example`
+- `backend/app/domain.py`
+- `backend/app/legal/__init__.py`
+- `backend/app/legal/analysis.py`
+- `backend/app/legal/corpus.py`
+- `backend/app/nlp/clauses.py`
+- `backend/app/nlp/employment_extraction.py`
+- `backend/app/routes/legal.py`
+- `backend/migrations/versions/a7d4e2b91c10_bd_employment_nine_labels_legal.py`
+- `backend/tests/test_employment.py`
+- `backend/tests/test_legal.py`
+- `backend/tests/test_migrations.py`
+- `docs/CHANGED_FILES.md`
+- `docs/DATASET_PROVENANCE_REPORT.md`
+- `frontend/src/pages/DocumentLegal.jsx`
+- `frontend/src/pages/LegalCorpus.jsx`
+- `legal_corpus/amendments/README.txt`
+- `legal_corpus/corpus_manifest.json`
+- `legal_corpus/gazettes/README.txt`
+- `legal_corpus/labour_act/README.txt`
+- `legal_corpus/labour_rules/README.txt`
+- `legal_corpus/legal_references.jsonl`
+- `machine_learning/datasets/bd_employment/abstention_sentences.csv`
+- `machine_learning/datasets/bd_employment/build_template_corpus.py`
+- `machine_learning/datasets/bd_employment/supplied/DATASET_README.md`
+- `machine_learning/datasets/bd_employment/supplied/metadata/annotation_guidelines.md`
+- `machine_learning/datasets/bd_employment/supplied/metadata/data_quality_report.md`
+- `machine_learning/datasets/bd_employment/supplied/metadata/dataset_manifest.json`
+- `machine_learning/datasets/bd_employment/supplied/metadata/source_registry.csv`
+- `machine_learning/datasets/bd_employment/supplied/processed/class_distribution.csv`
+- `machine_learning/datasets/bd_employment/supplied/processed/employment_clauses.csv`
+- `machine_learning/datasets/bd_employment/supplied/processed/employment_documents.jsonl`
+- `machine_learning/datasets/bd_employment/supplied/raw/appointment_letters/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/employment_agreements/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/leave_working_hour_policies/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/probation_agreements/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/resignation_letters/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/salary_compensation_policies/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/raw/termination_letters/README.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/clauses.csv`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN001.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN002.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN003.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN004.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN005.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN006.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN007.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents/SYN008.txt`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/documents_meta.csv`
+- `machine_learning/datasets/bd_employment/supplied/synthetic/metadata.json`
+- `machine_learning/datasets/bd_employment/supplied/tools/dataset_tools.py`
+- `machine_learning/datasets/bd_employment/template_clauses.csv`
+- `machine_learning/evaluation/MODEL_EVALUATION_REPORT.md`
+- `machine_learning/evaluation/confusion_matrix_all_synthetic_test.csv`
+- `machine_learning/evaluation/confusion_matrix_diagnostic_cross_author_transfer.csv`
+- `machine_learning/evaluation/confusion_matrix_synthetic_supplied_test.csv`
+- `machine_learning/evaluation/confusion_matrix_synthetic_template_test.csv`
+- `machine_learning/evaluation/evaluation_report.json`
+- `machine_learning/models/clause_classifier.joblib`
+- `machine_learning/models/metrics.json`
+- `machine_learning/models/tfidf_vectorizer.joblib`
+- `machine_learning/models/training_config.json`
+- `machine_learning/training/train.py`
+- `sample_documents/bd_appointment_letter_v1.docx`
+- `sample_documents/bd_appointment_letter_v2.docx`
+- `sample_documents/bd_employment_agreement.pdf`
+- `sample_documents/bd_resignation_letter.docx`
+- `sample_documents/generate_employment_samples.py`

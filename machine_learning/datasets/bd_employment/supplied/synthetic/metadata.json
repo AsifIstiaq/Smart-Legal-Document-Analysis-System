@@ -1,0 +1,31 @@
+{
+  "WARNING": "ALL CONTENT IN THIS DIRECTORY IS FICTIONAL. source_type=synthetic. Never mix with real-world evaluation results.",
+  "documents": 8,
+  "clauses": 46,
+  "label_counts": {
+    "Employment Terms": 6,
+    "Salary & Compensation": 7,
+    "Working Hours": 4,
+    "Leave & Holidays": 6,
+    "Probation": 4,
+    "Termination": 3,
+    "Notice Period": 7,
+    "Responsibilities": 5,
+    "Confidentiality": 4
+  },
+  "split_by_document": {
+    "SYN002": "test",
+    "SYN006": "validation",
+    "SYN005": "train",
+    "SYN008": "train",
+    "SYN003": "train",
+    "SYN001": "train",
+    "SYN007": "train",
+    "SYN004": "train"
+  },
+  "generation": "Hand-written by the assistant; templated, so near-uniform structure. Employers do not exist.",
+  "not_for": [
+    "legal references",
+    "reporting real-world accuracy"
+  ]
+}

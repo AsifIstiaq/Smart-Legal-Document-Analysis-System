@@ -1,0 +1,39 @@
+{
+  "dataset": "Bangladesh_Employment_Dataset",
+  "version": "0.1",
+  "created": "2026-12-04",
+  "status": "scaffold; no authentic annotated documents",
+  "counts": {
+    "authentic_documents_annotated": 0,
+    "authentic_clauses": 0,
+    "synthetic_documents": 8,
+    "synthetic_clauses": 46,
+    "sources_registered": 16,
+    "legal_reference_records": 19,
+    "legal_excerpts": 4
+  },
+  "targets": {
+    "appointment_letters": 100,
+    "employment_agreements": 100,
+    "probation_agreements": 50,
+    "termination_letters": 50,
+    "resignation_letters": 40,
+    "salary_compensation_policies": 50,
+    "leave_working_hour_policies": 50
+  },
+  "found": {
+    "appointment_letters": 0,
+    "employment_agreements": 0,
+    "probation_agreements": 0,
+    "termination_letters": 0,
+    "resignation_letters": 0,
+    "salary_compensation_policies": 0,
+    "leave_working_hour_policies": 0
+  },
+  "next_batch_rules": {
+    "document_id_format": "<CAT>-NNNN (e.g. APP-0001); synthetic uses SYN###",
+    "clause_id_format": "<document_id>-Cnnn",
+    "split": "hash of near-duplicate group, seed bd-emp-v1",
+    "never_reuse_ids": true
+  }
+}

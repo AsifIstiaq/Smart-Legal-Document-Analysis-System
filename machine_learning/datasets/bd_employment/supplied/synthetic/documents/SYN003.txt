@@ -1,0 +1,17 @@
+[SYNTHETIC / FICTIONAL DOCUMENT - not a real employment agreement]
+
+This agreement is made between Beta Example Ltd and the Employee, who is engaged as Software Engineer for a fixed term of two years.
+
+The Employee will receive a monthly gross of BDT 85,000 and an annual performance bonus at the company's discretion.
+
+Standard working hours are eight per day, five days a week; extra hours need prior written approval from the line manager.
+
+The Employee may take 14 days of annual leave each year, in addition to public holidays declared by the Government.
+
+The Employee shall design, build and maintain software modules as directed by the Engineering Lead.
+
+The Employee shall protect the company's source code and trade secrets and shall not use them for any other purpose.
+
+The company may terminate this agreement immediately for gross misconduct or breach of the confidentiality clause.
+
+Otherwise either party must give 60 days' written notice.
