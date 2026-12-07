@@ -1,5 +1,4 @@
-# SMART LEGAL DOCUMENT ANALYSIS SYSTEM USING 
-# OFFLINE NLP AND MACHINE-LEARNING TECHNIQUES
+# SMART LEGAL DOCUMENT ANALYSIS SYSTEM USING OFFLINE NLP AND MACHINE-LEARNING TECHNIQUES
 
 **Offline NLP and machine-learning techniques for understanding legal documents**
 CSE 3200 System Development Project · Khulna University of Engineering & Technology (KUET)
