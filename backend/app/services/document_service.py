@@ -16,6 +16,11 @@ from app.models import Document, DocumentText
 from app.nlp.preprocess import sentences
 from app.utils.errors import ApiError
 
+def remove_nul_characters(value):
+    if isinstance(value, str):
+        return value.replace("\x00", "")
+    return value
+
 
 def upload_root():
     p = Path(current_app.config["UPLOAD_FOLDER"]); p.mkdir(parents=True, exist_ok=True)
@@ -68,6 +73,8 @@ def valid_category(cat):
 
 def store_and_process(user, f, title=None, category=None, source_note=None):
     """Sequence-diagram steps 1-2: receive upload, save to local disk, extract text, persist metadata + text."""
+    title = remove_nul_characters(title) if title else None
+    source_note = remove_nul_characters(source_note) if source_note else None
     name, ext, size = validate_upload(f)
     category = valid_category(category)
     if source_note is not None and len(source_note) > 500:
@@ -93,25 +100,70 @@ def store_and_process(user, f, title=None, category=None, source_note=None):
     return doc
 
 
+
+def remove_nul_characters(value):
+    """Remove PostgreSQL-incompatible NULL characters from text."""
+    if isinstance(value, str):
+        return value.replace("\x00", "")
+    return value
+
+
 def process_document(doc):
-    """Layer 3: PDF/DOCX -> text extraction -> text cleaning -> stored; status processed | failed."""
+    """Layer 3: PDF/DOCX -> extraction -> cleaning -> database storage."""
     try:
         res = extract_text(safe_path(doc.file_path), doc.file_type)
+
+        # Remove NULL characters immediately after extraction.
+        raw_text = remove_nul_characters(res.text)
+
         limit = current_app.config["MAX_TEXT_CHARS"]
-        if len(res.text) > limit:
-            raise ExtractionError("text_too_long", "The extracted text is too long to analyse safely (%d characters, limit %d)." % (len(res.text), limit))
-        cleaned = clean_text(res.text)
+
+        if len(raw_text) > limit:
+            raise ExtractionError(
+                "text_too_long",
+                "The extracted text is too long to analyse safely "
+                "(%d characters, limit %d)." % (len(raw_text), limit)
+            )
+
+        # Run your existing text-cleaning pipeline.
+        cleaned = clean_text(raw_text)
+
+        # Final database safety check.
+        cleaned = remove_nul_characters(cleaned)
+
         if len(cleaned) < 20:
-            raise ExtractionError("empty_document", "The document contains too little text after cleaning.")
+            raise ExtractionError(
+                "empty_document",
+                "The document contains too little text after cleaning."
+            )
+
         if doc.text:
-            db.session.delete(doc.text); db.session.flush()
-        db.session.add(DocumentText(document_id=doc.document_id, raw_text=res.text, cleaned_text=cleaned, page_count=res.page_count or None,
-                                    word_count=len(cleaned.split()), sentence_count=len(sentences(cleaned))))
-        doc.processing_status, doc.error_message = "processed", ("; ".join(res.warnings) or None)
+            db.session.delete(doc.text)
+            db.session.flush()
+
+        db.session.add(
+            DocumentText(
+                document_id=doc.document_id,
+                raw_text=raw_text,
+                cleaned_text=cleaned,
+                page_count=res.page_count or None,
+                word_count=len(cleaned.split()),
+                sentence_count=len(sentences(cleaned))
+            )
+        )
+
+        doc.processing_status = "processed"
+        doc.error_message = remove_nul_characters(
+            "; ".join(res.warnings) or ""
+        ) or None
+
     except ExtractionError as e:
         db.session.rollback()
+
         doc = db.session.get(Document, doc.document_id)
-        doc.processing_status, doc.error_message = "failed", e.message
+        doc.processing_status = "failed"
+        doc.error_message = remove_nul_characters(e.message)
+
     db.session.commit()
     return doc
 
