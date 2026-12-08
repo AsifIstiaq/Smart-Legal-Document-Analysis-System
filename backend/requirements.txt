@@ -17,3 +17,6 @@ scikit-learn==1.8.0
 numpy==2.4.4
 scipy==1.17.1
 joblib==1.5.3
+pytesseract==0.3.13
+PyMuPDF==1.28.2
+Pillow==13.0.0
