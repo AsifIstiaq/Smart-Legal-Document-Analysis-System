@@ -69,7 +69,7 @@ export default function DocumentAnalysis() {
     <>
       <PanelHead
         title="Analysis details"
-        description="Employment terms, clause counts, parties, keywords and key figures found by the local NLP pipeline."
+        description=""
         actions={
           !failed && (
             <>
@@ -158,10 +158,6 @@ export default function DocumentAnalysis() {
 
           <section className="sec">
             <h3>Employment terms</h3>
-            <p className="hint">
-              Values stated in the document, each linked to the passage it was
-              read from. They are not checked for correctness.
-            </p>
             <EmploymentTerms t={a.employment_terms} />
           </section>
 
